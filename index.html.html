@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>PC-based Control: C++ &amp; IoT MCQ Quiz</title>
+<meta name="claude:search" content="موقع كويز تفاعلي بأسئلة اختيار من متعدد في البرمجة بلغة C++ وإنترنت الأشياء IoT لمادة أساسيات التحكم المعتمد على الكمبيوتر. تحل الأسئلة وتشوف الإجابة الصح فورًا ثم نتيجتك، وتقدر تعيد مع الخلط أو بالترتيب أو الأسئلة الغلط فقط. فيه أسئلة على أكواد C++ ووضع دارك ولايت.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f4fa;--card:#fff;--tx:#1b2030;--mut:#6b7385;--bd:#e2e5ef;--pri:#4f46e5;--pri2:#7c3aed;--ok:#15803d;--okbg:#dcfce7;--no:#b91c1c;--nobg:#fee2e2;--sh:0 4px 18px rgba(30,40,90,.08);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1119;--card:#1a1d2b;--tx:#eceef6;--mut:#99a2b7;--bd:#2b3042;--pri:#8b93ff;--pri2:#b28dff;--ok:#4ade80;--okbg:#12311d;--no:#f87171;--nobg:#3a1717;--sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1119;--card:#1a1d2b;--tx:#eceef6;--mut:#99a2b7;--bd:#2b3042;--pri:#8b93ff;--pri2:#b28dff;--ok:#4ade80;--okbg:#12311d;--no:#f87171;--nobg:#3a1717;--sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.7;transition:background .25s,color .25s}
+main{max-width:680px;margin:0 auto;padding:14px 14px 40px}
+header{direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+h1{font-size:clamp(.8rem,3.8vw,1.15rem);white-space:nowrap;margin:0;line-height:1.4}
+.g{background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.icon{width:42px;height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:1.2rem;cursor:pointer;box-shadow:var(--sh);flex:none}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:.92rem}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--mut)}
+.chk input{width:18px;height:18px;accent-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--sh);animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:8px;transition:width .35s}
+.meta{color:var(--mut);font-size:.88rem;display:flex;justify-content:space-between}
+.q{font-size:1.15rem;font-weight:600;margin:16px 0 12px;line-height:1.65}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px 14px;margin:9px 0;border:1.5px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--pri);transform:translateY(-1px)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt .b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--mut);font-weight:700;font-size:.85rem;direction:ltr}
+.opt .t{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no .b{background:var(--no);color:#fff}
+.opt:disabled{cursor:default;color:var(--tx)}
+.exp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px dashed var(--bd)}
+.btn{padding:11px 20px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;font:inherit;font-weight:600;cursor:pointer;margin:8px 0 0 8px;box-shadow:var(--sh)}
+.btn.sec{background:transparent;color:var(--pri);border:1.5px solid var(--pri);box-shadow:none}
+.btn:active{transform:scale(.97)}
+.ring{width:150px;height:150px;border-radius:50%;margin:6px auto 10px;display:grid;place-items:center;background:conic-gradient(var(--pri) calc(var(--p)*1%),var(--bd) 0)}
+.ring span{width:118px;height:118px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:2rem;font-weight:700;color:var(--pri)}
+.center{text-align:center}
+.chips{display:flex;justify-content:center;gap:10px;margin:8px 0 6px}
+.chip{padding:4px 14px;border-radius:99px;font-size:.9rem;font-weight:600}
+.chip.g{background:var(--okbg);color:var(--ok)}.chip.r{background:var(--nobg);color:var(--no)}
+textarea{width:100%;min-height:220px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;direction:rtl;margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+.rev{padding:10px 0;border-top:1px solid var(--bd)}
+.rev:first-of-type{border-top:0}
+code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;font-size:.92em;background:var(--bg);padding:1px 6px;border-radius:6px}
+.msg{color:var(--no);margin-top:6px}
+.by{font-weight:700;color:var(--mut);font-size:.9rem;margin-bottom:2px}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ch{padding:7px 12px;border-radius:99px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:.85rem;cursor:pointer}
+.ch.on{background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;border-color:transparent}
+.ch small{opacity:.75}
+.gd{color:var(--ok)}.bd2{color:var(--no)}.exp b{font-size:1.05rem}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px;border-radius:18px;margin-bottom:14px;background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;box-shadow:var(--sh);animation:in .4s ease}
+.welcome b{font-size:1.1rem}
+.welcome .x{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:.9rem;cursor:pointer}
+.code{direction:ltr;text-align:left;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:.82rem;line-height:1.5;margin:10px 0;white-space:pre}
+.hint{color:var(--mut);font-size:.82rem;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="by">👤 Amar osama</div><h1>📝 <span class="g">PC-based Control · C++ &amp; IoT MCQ</span></h1></div>
+  <button class="icon" id="theme" title="تغيير الوضع" aria-label="تغيير الوضع">🌙</button>
+</header>
+<div class="welcome" id="wel" dir="ltr"><div><b>👋 Welcome, future engineer!</b><div>Ready to put your C++ &amp; IoT skills to the test? Pick a chapter, take your time, and learn from every question. You’ve got this! 🚀</div></div><button class="x" id="welx" aria-label="Close">✕</button></div>
+<div id="chs" class="chs"></div>
+<div class="tools">
+  <label class="chk"><input type="checkbox" id="sh" checked> 🔀 خلط الأسئلة والاختيارات</label>
+  <button class="btn sec" id="restart" style="margin:0">↻ ابدأ من جديد</button>
+</div>
+<div id="app" dir="ltr"></div>
+</main>
+<script>
+const SAMPLE = `## C++ Basics & Operators
+
+What is the correct data type for storing a motor speed in RPM (e.g., 1500)?
+A) float
+*B) int
+C) char
+D) bool
+
+Which operator calculates the remainder of a division in C++?
+A) *
+B) /
+*C) %
+D) -
+
+How do you declare and initialize a variable in one line?
+A) int x; x = 5;
+*B) int x = 5;
+C) x = 5;
+D) int x(5);
+
+What is the result of (10 + 5 * 2) in C++?
+*A) 20
+B) 30
+C) 15
+D) 10
+
+Which operator checks if two values are equal?
+A) =
+*B) ==
+C) !=
+D) >
+
+What does the ++ operator do?
+A) Subtracts 1
+*B) Adds 1
+C) Multiplies by 2
+D) Divides by 2
+
+What is the output of cout << (5 > 3 && 2 < 4);?
+A) 0
+*B) 1
+C) true
+D) false
+
+Which data type is used for true/false values?
+A) int
+B) float
+*C) bool
+D) char
+
+What is the result of cout << (10 % 3);?
+A) 3
+*B) 1
+C) 0
+D) 2
+
+Which operator has the highest precedence?
+A) ||
+B) &&
+*C) ()
+D) ==
+
+What does x += 5; do?
+A) Sets x to 5
+*B) Adds 5 to x
+C) Subtracts 5 from x
+D) Multiplies x by 5
+
+What is the output of cout << (3 != 3);?
+A) true
+B) false
+*C) 0
+D) 1
+
+Which logical operator checks if at least one condition is true?
+A) &&
+*B) ||
+C) !
+D) ==
+
+What data type is suitable for storing a temperature value (e.g., 25.5°C)?
+A) int
+B) char
+*C) float
+D) bool
+
+@code x15
+int x = 5;
+x *= 2;
+cout << x;
+@end
+
+What is the output of the following code?
+@use x15
+A) 5
+*B) 10
+C) 7
+D) 2
+
+What does the ! operator do?
+A) Combines conditions
+*B) Reverses a boolean value
+C) Checks equality
+D) Increments a value
+
+## Loops
+
+Which loop type is ideal when you know the exact number of repetitions, such as blinking an LED 5 times?
+A) while loop
+B) do-while loop
+*C) for loop
+D) nested loop
+
+Why are loops important for continuous monitoring in control systems?
+A) They stop execution
+*B) They allow repeated sensor checks without rewriting code
+C) They handle only one data point
+D) They create errors
+
+In a for loop, when is it most suitable to use?
+A) When the number of repetitions is unknown
+*B) When you know exactly how many times to repeat
+C) For menus only
+D) For input validation always
+
+What does a while loop continue as long as?
+A) A false condition
+*B) A true condition
+C) A fixed number of times
+D) Without checking
+
+What is a key feature of the do-while loop?
+A) Checks condition before execution
+*B) Executes at least once before checking
+C) Never executes
+D) Same as for loop
+
+What does the break statement do in a loop?
+A) Skips to next iteration
+*B) Exits the loop immediately
+C) Restarts the loop
+D) Ignores condition
+
+What does the continue statement do?
+A) Exits the loop
+*B) Skips rest of current iteration
+C) Stops program
+D) Repeats condition
+
+To avoid infinite loops, what should be included?
+A) No condition
+*B) Safety limit like max iterations
+C) Complex calculations
+D) Nested loops always
+
+In control systems, why are loops important for processing multiple data points?
+A) To create delays only
+*B) To repeat calculations without rewriting code
+C) To display menus only
+D) To validate inputs once
+
+## Functions
+
+What is the main purpose of using functions in C++ programming?
+*A) Avoid repeating code and make programs easier to read
+B) Increase program execution speed
+C) Reduce memory usage
+D) Make variables global
+
+What is the correct syntax for a function that takes no parameters and returns nothing?
+A) int functionName(){}
+*B) void functionName(){}
+C) functionName(){}
+D) return functionName(){}
+
+In the following function call checkTemperature(25.5), what is 25.5?
+A) A parameter
+*B) An argument
+C) A return value
+D) A variable declaration
+
+What keyword is used to send a value back from a function?
+A) send
+*B) return
+C) give
+D) output
+
+Consider this function signature: float celsiusToFahrenheit(float celsius). What does float before the function name indicate?
+A) The parameter type
+*B) The return type
+C) The function name
+D) The variable type
+
+In a function definition void displayMotorInfo(int speed, float voltage, char status), how many parameters does this function have?
+A) 1
+B) 2
+*C) 3
+D) 4
+
+@code f7
+void displayMessage() {
+  cout << "Hello World" << endl;
+}
+int main() {
+  displayMessage();
+  displayMessage();
+  return 0;
+}
+@end
+
+What will be the output of this code?
+@use f7
+A) Hello World (printed once)
+*B) Hello World (printed twice)
+C) Nothing will be printed
+D) Compilation error
+
+Which of the following is a correctly written function prototype?
+*A) float calculateControl(float, float, float);
+B) float calculateControl(float, float, float)
+C) calculateControl(float, float, float);
+D) cvoid calculateControl(float, float, float) {}
+
+What is the scope of a local variable declared inside a function?
+A) It can be used anywhere in the program
+*B) It can only be used within that function
+C) It can be used in the main function only
+D) It can be used in all functions of the same file
+
+@code f10
+float scaleReading(int raw_value) {
+  return raw_value / 1023.0 * 100.0;
+}
+int main() {
+  float result = scaleReading(512);
+}
+@end
+
+What will be the value of result after this code executes?
+@use f10
+A) Approximately 25.0
+*B) Approximately 50.0
+C) 512.0
+D) 100.0
+
+In control systems, what would be a good name for a function that checks if a motor temperature is within safe limits?
+A) check()
+B) temp()
+*C) isMotorTemperatureSafe()
+D) function1()
+
+@code f12
+int calculateSum(int a, int b) {
+  int sum = a + b;
+  // Missing something here
+}
+@end
+
+What is wrong with this function definition?
+@use f12
+A) Parameter names are incorrect
+*B) Missing return statement
+C) Wrong function name
+D) Too many parameters
+
+Which of the following functions follows the "single responsibility" principle?
+A) A function that reads sensor data, processes it, and sends an alarm
+*B) A function that only reads temperature from a sensor
+C) A function that controls motors, checks safety, and logs data
+D) A function that performs all system operations
+
+What is the difference between a global and local variable?
+*A) Global variables can be accessed from any function, local variables only within their function
+B) Local variables are faster than global variables
+C) Global variables use less memory
+D) There is no difference
+
+@code f15
+int system_errors = 0;
+void reportError() {
+  system_errors++;
+}
+@end
+
+In this code, what will happen to the variable system_errors?
+@use f15
+*A) It will be incremented by 1
+B) It will remain 0
+C) Compilation error will occur
+D) It will be reset to 0
+
+What should a function return if it needs to indicate success or failure?
+A) An integer (0 for success, non-zero for failure)
+*B) A boolean (true for success, false for failure)
+C) A float value
+D) Nothing (void)
+
+@code f17
+float calculateControl(float setpoint, float current_value,
+                       float gain)
+{
+  float error = setpoint - current_value;
+  float output = error * gain;
+  return output;
+}
+@end
+
+In the PID control example, what does this function calculate?
+@use f17
+A) The system error
+*B) The proportional control output
+C) The current sensor value
+D) The setpoint value
+
+## IoT Concepts
+
+Which of the following is an IoT application in mechatronics and control systems?
+*A) Smart factories with connected machines
+B) Standalone desktop publishing
+C) Offline video editing
+D) Social media advertising
+
+Which IoT application identifies equipment problems before they cause a failure?
+*A) Predictive maintenance systems
+B) Manual shift reports
+C) Offline data logging
+D) Remote desktop sharing
+
+How many components are listed in a typical IoT control system architecture?
+A) Three
+*B) Five
+C) Four
+D) Six
+
+What is the role of the sensors/actuators in an IoT architecture?
+A) Store data and provide remote access
+B) Connect the system to the internet
+*C) Collect data and perform actions
+D) Display a mobile app or web dashboard
+
+What is the role of the microcontroller in an IoT architecture?
+*A) Processes data and controls devices
+B) Only collects raw data
+C) Provides the web dashboard
+D) Stores all data in the cloud
+
+Which of the following is NOT given as a way for the communication module to connect to the internet?
+A) WiFi
+B) Ethernet
+C) Cellular
+*D) Infrared
+
+What does the cloud server do in an IoT system?
+A) Reads physical sensors
+B) Drives actuators directly
+C) Processes data on the machine itself
+*D) Stores data and provides remote access
+
+What can serve as the user interface of an IoT control system?
+*A) A mobile app or web dashboard
+B) A WiFi module
+C) A microcontroller board
+D) A pressure sensor
+
+What is the purpose of the C++ examples in Section 5.4?
+A) They control real hardware directly
+B) They connect to real cloud servers
+*C) They simulate IoT communication using simple C++ code
+D) They replace the microcontroller
+
+## Code 1: Sensor Data Struct
+
+@code c1
+#include <iostream>
+using namespace std;
+struct SensorData {
+  int device_id;
+  float temperature;
+  float pressure;
+  int timestamp;
+};
+void displayData(SensorData data) {
+  cout << "=== IoT Data Packet ===" << endl;
+  cout << "Device ID: " << data.device_id << endl;
+  cout << "Temperature: " << data.temperature << " C" << endl;
+  cout << "Pressure: " << data.pressure << " bar" << endl;
+  cout << "Timestamp: " << data.timestamp << endl;
+}
+int main() {
+  SensorData packet;
+  // Simulate sensor readings
+  packet.device_id = 101;
+  packet.temperature = 25.5;
+  packet.pressure = 3.2;
+  packet.timestamp = 1634567890;
+  cout << "Preparing to send data to cloud..." << endl;
+  displayData(packet);
+  cout << "Data sent successfully!" << endl;
+  return 0;
+}
+@end
+
+What is the main purpose of the structure SensorData in the program?
+@use c1
+A) To define a function that displays sensor readings.
+*B) To group related sensor information into one user-defined data type.
+C) To calculate temperature and pressure automatically.
+D) To send sensor readings directly to the cloud.
+
+What value is assigned to packet.device_id before displayData() is called?
+@use c1
+A) 100
+*B) 101
+C) 102
+D) 0
+
+What does the parameter in the function declaration void displayData(SensorData data) indicate?
+@use c1
+A) The function returns a SensorData object.
+*B) The function receives a SensorData object as an argument.
+C) The function creates a new structure type.
+D) The function returns an integer.
+
+Which line of output is produced for the pressure reading?
+@use c1
+A) Pressure: 25.5 bar
+B) Pressure: 3.2 C
+*C) Pressure: 3.2 bar
+D) Pressure: 101 bar
+
+In the statement packet.temperature = 25.5;, what is the purpose of the dot (.) operator?
+@use c1
+A) It performs multiplication.
+*B) It accesses a member of a structure object.
+C) It declares a floating-point variable.
+D) It calls the displayData() function.
+
+## Code 2: Status & Connection
+
+@code c2
+#include <iostream>
+using namespace std;
+void sendStatus(int device_id, bool online, float battery) {
+  cout << "=== IoT Status Update ===" << endl;
+  cout << "Device: " << device_id << endl;
+  cout << "Status: " << (online ? "ONLINE" : "OFFLINE") << endl;
+  cout << "Battery: " << battery << "%" << endl;
+  cout << "Sending to cloud server..." << endl;
+  cout << "Status update sent!" << endl;
+}
+bool checkConnection() {
+  cout << "Checking internet connection..." << endl;
+  cout << "Connection: OK" << endl;
+  return true;
+}
+int main() {
+  int motor_controller = 201;
+  bool device_online = true;
+  float battery_level = 87.5;
+  if (checkConnection()) {
+    sendStatus(motor_controller, device_online, battery_level);
+  } else {
+    cout << "Connection failed - storing data locally" << endl;
+  }
+  return 0;
+}
+@end
+
+What is the first line printed to the console when the program executes?
+@use c2
+A) === IoT Status Update ===
+*B) Checking internet connection...
+C) Device: 201
+D) Connection: OK
+
+What is the exact value printed for the "Status:" line in the console output?
+@use c2
+A) Status: true
+B) Status: 1
+*C) Status: ONLINE
+D) Status: OFFLINE
+
+What value does the checkConnection() function return, and how does it affect execution flow?
+@use c2
+A) Returns false and prints "Connection failed - storing data locally"
+*B) Returns true and triggers the execution of sendStatus(...)
+C) Returns no value because its type is void
+D) Throws a runtime error
+
+What is the return type of the sendStatus function?
+@use c2
+A) int
+B) bool
+C) float
+*D) void
+
+What is the complete and correct console output in sequential order upon executing the program?
+@use c2
+*A) Checking internet connection...
+Connection: OK
+=== IoT Status Update ===
+Device: 201
+Status: ONLINE
+Battery: 87.5%
+Sending to cloud server...
+Status update sent!
+B) === IoT Status Update ===
+Device: 201
+Status: ONLINE
+Battery: 87.5%
+Sending to cloud server...
+Status update sent!
+C) Connection failed - storing data locally
+D) Checking internet connection...
+Connection: OK
+Connection failed - storing data locally
+
+## Code 3: HTTP Request & Response
+
+@code c3
+#include <iostream>
+using namespace std;
+void sendHTTPRequest(string method, string endpoint, string data) {
+  cout << "=== HTTP Request ===" << endl;
+  cout << "Method: " << method << endl;
+  cout << "Endpoint: " << endpoint << endl;
+  cout << "Data: " << data << endl;
+  cout << "Request sent to server" << endl;
+}
+void receiveHTTPResponse(int status_code, string response) {
+  cout << "=== HTTP Response ===" << endl;
+  cout << "Status: " << status_code << endl;
+  if (status_code == 200) {
+    cout << "Success: " << response << endl;
+  } else {
+    cout << "Error: " << response << endl;
+  }
+}
+int main() {
+  string sensor_data = "temp=25.5&pressure=3.2";
+  // Send sensor data
+  sendHTTPRequest("POST", "/api/sensors", sensor_data);
+  receiveHTTPResponse(200, "Data received successfully");
+  // Get control command
+  sendHTTPRequest("GET", "/api/controls", "");
+  receiveHTTPResponse(200, "motor_speed=75");
+  return 0;
+}
+@end
+
+What is the console output generated by the first call to sendHTTPRequest in main()?
+@use c3
+A) === HTTP Request ===
+Method: GET
+Endpoint: /api/sensors
+Data: temp=25.5&pressure=3.2
+Request sent to server
+*B) === HTTP Request ===
+Method: POST
+Endpoint: /api/sensors
+Data: temp=25.5&pressure=3.2
+Request sent to server
+C) === HTTP Response ===
+Status: 200
+Success: Data received successfully
+D) Method: POST, Endpoint: /api/sensors
+
+When calling receiveHTTPResponse(200, "Data received successfully"), which prefix is printed before the response string?
+@use c3
+A) Error:
+B) Status:
+*C) Success:
+D) Response:
+
+What happens if a status_code of 404 is passed instead of 200 to receiveHTTPResponse?
+@use c3
+A) It prints "Success: " followed by the response message.
+*B) It prints "Error: " followed by the response message.
+C) The program terminates with a runtime error.
+D) Nothing is printed to the console.
+
+How many times is the header "=== HTTP Request ===" printed when the program runs to completion?
+@use c3
+A) 1 time
+*B) 2 times
+C) 4 times
+D) 0 times
+
+In the second call to sendHTTPRequest in main(), what value is passed as the data parameter?
+@use c3
+A) "temp=25.5&pressure=3.2"
+B) "motor_speed=75"
+*C) An empty string ("")
+D) NULL
+
+## Code 4: IoT Messages (Pub/Sub)
+
+@code c4
+#include <iostream>
+using namespace std;
+struct IoTMessage {
+  string topic;
+  string message;
+  int priority;
+};
+void publishMessage(IoTMessage msg) {
+  cout << "=== Publishing Message ===" << endl;
+  cout << "Topic: " << msg.topic << endl;
+  cout << "Message: " << msg.message << endl;
+  cout << "Priority: " << msg.priority << endl;
+  cout << "Published to IoT broker" << endl;
+}
+void subscribeToTopic(string topic) {
+  cout << "Subscribed to topic: " << topic << endl;
+  cout << "Waiting for messages..." << endl;
+}
+int main() {
+  IoTMessage alert;
+  alert.topic = "factory/motor/alerts";
+  alert.message = "Motor temperature high: 85C";
+  alert.priority = 2;
+  // Publish alert
+  publishMessage(alert);
+  // Subscribe to control commands
+  subscribeToTopic("factory/motor/commands");
+  return 0;
+}
+@end
+
+What is the primary role of the \`IoTMessage\` struct in this program?
+@use c4
+A) To establish an active socket connection to a cloud broker.
+*B) To group related message attributes (topic, message, priority) into a single user-defined type.
+C) To automatically execute functions whenever a priority level changes.
+D) To encrypt sensor data before transmitting it.
+
+What exact text is printed for the 'Topic:' line during the execution of \`publishMessage(alert)\`?
+@use c4
+A) Topic: factory/motor/commands
+*B) Topic: factory/motor/alerts
+C) Topic: Motor temperature high: 85C
+D) Topic: alert
+
+Which of the following represents the correct sequential order of output headers generated by \`main()\`?
+@use c4
+A) Subscribed to topic: ... followed by === Publishing Message ===
+*B) === Publishing Message === followed by Subscribed to topic: ...
+C) Waiting for messages... followed by Published to IoT broker
+D) === Publishing Message === followed by Published to IoT broker only
+
+How is the struct parameter passed into the \`publishMessage\` function?
+@use c4
+A) By reference (\`IoTMessage&\`)
+B) By pointer (\`IoTMessage*\`)
+*C) By value (\`IoTMessage\`)
+D) By constant reference (\`const IoTMessage&\`)
+
+What string is passed as an argument to \`subscribeToTopic()\` in \`main()\`?
+@use c4
+A) "factory/motor/alerts"
+B) "Motor temperature high: 85C"
+*C) "factory/motor/commands"
+D) "Waiting for messages..."
+
+## Code 5: Sensor Readings
+
+@code c5
+#include <iostream>
+using namespace std;
+struct IoTSensorReading {
+  int sensor_id;
+  float value;
+  string units;
+  string location;
+};
+IoTSensorReading readSensor(int id, string location) {
+  IoTSensorReading reading;
+  reading.sensor_id = id;
+  reading.location = location;
+  if (id == 1) {
+    reading.value = 25.3;
+    reading.units = "Celsius";
+  } else if (id == 2) {
+    reading.value = 3.8;
+    reading.units = "bar";
+  }
+  return reading;
+}
+void prepareForTransmission(IoTSensorReading reading) {
+  cout << "Preparing IoT data:" << endl;
+  cout << "Sensor " << reading.sensor_id << " at " << reading.location << endl;
+  cout << "Value: " << reading.value << " " << reading.units << endl;
+  cout << "Ready for transmission" << endl;
+}
+int main() {
+  cout << "IoT Data Collection System" << endl;
+  IoTSensorReading temp = readSensor(1, "Motor_Room");
+  IoTSensorReading pressure = readSensor(2, "Hydraulic_System");
+  prepareForTransmission(temp);
+  prepareForTransmission(pressure);
+  cout << "All data prepared for cloud upload" << endl;
+  return 0;
+}
+@end
+
+What are the values of \`value\` and \`units\` assigned to the \`temp\` object after \`readSensor(1, "Motor_Room")\` executes?
+@use c5
+A) value = 3.8, units = "bar"
+*B) value = 25.3, units = "Celsius"
+C) value = 0.0, units = ""
+D) value = 1.0, units = "Motor_Room"
+
+What is the return type of the \`readSensor\` function?
+@use c5
+A) \`void\`
+B) \`int\`
+*C) \`IoTSensorReading\`
+D) \`float\`
+
+What exact text is printed for the second line of output inside \`prepareForTransmission(pressure)\`?
+@use c5
+A) Sensor 1 at Motor_Room
+*B) Sensor 2 at Hydraulic_System
+C) Value: 3.8 bar
+D) Preparing IoT data:
+
+If \`readSensor(3, "Warehouse")\` is called, what will be the values of \`reading.value\` and \`reading.units\`?
+@use c5
+A) 25.3 and "Celsius"
+B) 3.8 and "bar"
+*C) Uninitialized / default values because \`id == 3\` doesn't match any \`if\` condition.
+D) It results in a compilation error.
+
+What is the final console line printed before \`main()\` returns 0?
+@use c5
+A) Ready for transmission
+*B) All data prepared for cloud upload
+C) IoT Data Collection System
+D) Value: 3.8 bar
+
+## Code 6: Control Commands
+
+@code c6
+#include <iostream>
+using namespace std;
+struct ControlCommand {
+  string device;
+  string action;
+  float value;
+  string source;
+};
+void executeCommand(ControlCommand cmd) {
+  cout << "=== Executing IoT Command ===" << endl;
+  cout << "Device: " << cmd.device << endl;
+  cout << "Action: " << cmd.action << endl;
+  cout << "Value: " << cmd.value << endl;
+  cout << "Source: " << cmd.source << endl;
+  if (cmd.action == "SET_SPEED") {
+    cout << "Motor speed set to " << cmd.value << "%" << endl;
+  } else if (cmd.action == "START") {
+    cout << "Starting " << cmd.device << endl;
+  } else if (cmd.action == "STOP") {
+    cout << "Stopping " << cmd.device << endl;
+  }
+  cout << "Command executed successfully" << endl;
+}
+int main() {
+  ControlCommand remote_cmd;
+  // Simulate receiving command from mobile app
+  remote_cmd.device = "Motor_01";
+  remote_cmd.action = "SET_SPEED";
+  remote_cmd.value = 75.0;
+  remote_cmd.source = "Mobile_App";
+  cout << "Received command from IoT cloud..." << endl;
+  executeCommand(remote_cmd);
+  return 0;
+}
+@end
+
+Which branch of the conditional logic in \`executeCommand\` is executed when \`remote_cmd\` is passed?
+@use c6
+*A) \`if (cmd.action == "SET_SPEED")\`
+B) \`else if (cmd.action == "START")\`
+C) \`else if (cmd.action == "STOP")\`
+D) None of the branches execute.
+
+What exact output is generated by the conditional block for \`SET_SPEED\`?
+@use c6
+A) Starting Motor_01
+B) Stopping Motor_01
+*C) Motor speed set to 75%
+D) Command executed successfully
+
+What is the value of \`remote_cmd.source\` in \`main()\`?
+@use c6
+A) "Motor_01"
+B) "SET_SPEED"
+*C) "Mobile_App"
+D) "IoT cloud"
+
+What is printed immediately after \`=== Executing IoT Command ===\`?
+@use c6
+A) Received command from IoT cloud...
+*B) Device: Motor_01
+C) Action: SET_SPEED
+D) Value: 75
+
+If \`remote_cmd.action\` were set to \`"RESET"\`, what output would be printed between the parameter listing and \`"Command executed successfully"\`?
+@use c6
+A) Motor speed set to 0%
+B) Starting Motor_01
+C) Stopping Motor_01
+*D) No additional line is printed because no \`if\` branch matches.
+
+## Code 7: Device Authentication
+
+@code c7
+#include <iostream>
+using namespace std;
+struct DeviceCredentials {
+  string device_id;
+  string api_key;
+  int access_level;
+};
+bool authenticateDevice(DeviceCredentials cred) {
+  cout << "Authenticating device..." << endl;
+  cout << "Device ID: " << cred.device_id << endl;
+  cout << "API Key: " << cred.api_key.substr(0, 6) << "..." << endl;
+  // Simple validation (in real systems, use secure methods)
+  if (cred.api_key.length() > 10 && cred.access_level > 0) {
+    cout << "Authentication: SUCCESS" << endl;
+    return true;
+  } else {
+    cout << "Authentication: FAILED" << endl;
+    return false;
+  }
+}
+int main() {
+  DeviceCredentials device;
+  device.device_id = "MOTOR_CTRL_001";
+  device.api_key = "abc123xyz789secure";
+  device.access_level = 2;
+  if (authenticateDevice(device)) {
+    cout << "Device authorized for IoT communication" << endl;
+  } else {
+    cout << "Access denied - check credentials" << endl;
+  }
+  return 0;
+}
+@end
+
+What is the output of \`cred.api_key.substr(0, 6)\` when \`api_key = "abc123xyz789secure"\`?
+@use c7
+*A) \`abc123\`
+B) \`abc123xyz789secure\`
+C) \`xyz789\`
+D) \`secure\`
+
+What two conditions must be satisfied for \`authenticateDevice\` to return \`true\`?
+@use c7
+A) \`device_id\` length > 10 and \`access_level == 2\`
+*B) \`api_key\` length > 10 AND \`access_level\` > 0
+C) \`api_key\` starts with "abc" OR \`access_level\` > 0
+D) \`api_key\` length == 6 and \`access_level\` > 1
+
+In \`main()\`, what is the result of the \`if (authenticateDevice(device))\` check given the provided credentials?
+@use c7
+A) Evaluates to \`false\`, printing "Access denied - check credentials"
+*B) Evaluates to \`true\`, printing "Device authorized for IoT communication"
+C) Throws a runtime out-of-range exception
+D) Causes an infinite loop
+
+What would \`authenticateDevice\` return if \`device.access_level\` were set to \`0\`?
+@use c7
+A) \`true\`
+*B) \`false\`
+C) \`1\`
+D) \`void\`
+
+What is the exact text printed on line 13 for the API Key display line?
+@use c7
+A) API Key: abc123xyz789secure...
+*B) API Key: abc123...
+C) API Key: MOTOR_CTRL_001...
+D) API Key: ...`;
+
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+let bank=[],chs=[],sel=new Set(),order=[],pos=0,wrong=[],score=0,locked=false,cur=null,optShuffle=true;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const all=()=>bank.map((_,i)=>i).filter(i=>!sel.size||sel.has(bank[i].ch));
+
+/* theme */
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+function paintTheme(){$("theme").textContent=isDark()?"☀️":"🌙"}
+try{const t=localStorage.getItem("quiz-theme");if(t)root.dataset.theme=t}catch(e){}
+$("theme").onclick=()=>{const t=isDark()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("quiz-theme",t)}catch(e){}paintTheme()};
+paintTheme();
+
+/* parsing */
+function parse(text){
+  const out=[],cn=[],codes={};let ch=-1;
+  for(const block of text.trim().split(/\n\s*\n/)){
+    const raw=block.split("\n");
+    if(/^@code\s/.test(raw[0])){
+      const name=raw[0].replace(/^@code\s+/,"").trim(),body=[];
+      for(const l of raw.slice(1)){if(l.trim()==="@end")break;body.push(l)}
+      codes[name]=body.join("\n");continue;
+    }
+    const lines=raw.map(l=>l.trim()).filter(Boolean);
+    if(!lines.length)continue;
+    if(/^##/.test(lines[0])){cn.push(lines.shift().replace(/^#+\s*/,""));ch=cn.length-1;if(!lines.length)continue}
+    if(ch<0){cn.push("General");ch=0}
+    const q={q:fmt(lines[0]),o:[],e:"",ch,code:""};
+    for(const l of lines.slice(1)){
+      let m=l.match(/^@use\s+(\S+)/);
+      if(m){q.code=esc(codes[m[1]]||"");continue}
+      m=l.match(/^(شرح|Explanation)\s*[:：]\s*(.+)$/i);
+      if(m){q.e=fmt(m[2]);continue}
+      m=l.match(/^(\*)?\s*([A-Za-z\u0621-\u064A])\s*[\)\.\-]\s*(.+)$/);
+      if(m){q.o.push({t:fmt(m[3]),c:!!m[1]});continue}
+      if(q.o.length)q.o[q.o.length-1].t+="\n"+fmt(l);
+    }
+    if(q.o.length<2||q.o.filter(x=>x.c).length!==1)throw new Error("Bad question: "+lines[0].slice(0,50));
+    out.push(q);
+  }
+  if(!out.length)throw new Error("No questions.");
+  out.chs=cn;return out;
+}
+
+/* chapters */
+function chips(){
+  const box=$("chs");
+  if(chs.length<2){box.innerHTML="";return}
+  const cnt=i=>bank.filter(q=>q.ch===i).length;
+  box.innerHTML=`<button class="ch ${sel.size?"":"on"}" data-c="all">📚 الكل <small>(${bank.length})</small></button>`+chs.map((n,i)=>`<button dir="ltr" class="ch ${sel.has(i)?"on":""}" data-c="${i}">${i+1}. ${esc(n)} <small>(${cnt(i)})</small></button>`).join("");
+  box.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{
+    const c=b.dataset.c;
+    if(c==="all")sel.clear();else{const i=+c;sel.has(i)?sel.delete(i):sel.add(i);if(sel.size===chs.length)sel.clear()}
+    chips();start(all(),$("sh").checked);
+  });
+}
+
+/* quiz flow */
+function start(idxs,sh){
+  optShuffle=sh;order=sh?shuffle(idxs):[...idxs];pos=0;wrong=[];score=0;render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function render(){
+  const app=$("app");
+  if(pos>=order.length){
+    const pct=Math.round(score/order.length*100);
+    app.innerHTML=`<div class="card center">
+    <div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
+    <div class="score" style="font-size:1.3rem;font-weight:700">${score} out of ${order.length}</div>
+    <div class="chips"><span class="chip g">✔ ${score} correct</span><span class="chip r">✘ ${wrong.length} wrong</span></div>
+    <p>${pct>=80?"Outstanding! 🎉":pct>=50?"Good job, you can do even better 💪":"Keep studying and try again 📚"}</p>
+    <div><button class="btn" id="again">🔀 Retry (shuffled)</button>
+    <button class="btn sec" id="ordered">↻ Retry (same order)</button>
+    ${wrong.length?`<button class="btn sec" id="rw">🔁 Wrong questions only (${wrong.length})</button>`:""}</div></div>
+    ${wrong.length?`<div class="card"><b>Review: questions you missed</b>${wrong.map(i=>{const q=bank[i];return `<div class="rev"><div dir="auto">${q.q}</div>${q.code?`<details><summary class="meta" style="cursor:pointer">Show code</summary><pre class="code">${q.code}</pre></details>`:""}<div dir="auto" style="color:var(--ok);margin-top:4px;white-space:pre-line">✔ ${q.o.find(x=>x.c).t}</div>${q.e?`<div class="meta" style="display:block" dir="auto">${q.e}</div>`:""}</div>`}).join("")}</div>`:""}`;
+    $("again").onclick=()=>start(all(),true);
+    $("ordered").onclick=()=>start(all(),false);
+    if(wrong.length)$("rw").onclick=()=>start([...wrong],true);
+    return;
+  }
+  const qi=order[pos],q=bank[qi];locked=false;
+  cur={qi,opts:optShuffle?shuffle(q.o):[...q.o]};
+  app.innerHTML=`<div class="card">
+  <div class="bar"><i style="width:${pos/order.length*100}%"></i></div>
+  <div class="meta"><span>Question ${pos+1} of ${order.length}</span><span>✔ ${score}</span></div>
+  <div class="q" dir="auto">${q.q}</div>${q.code?`<pre class="code">${q.code}</pre>`:""}
+  <div id="opts">${cur.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="b">${"ABCDEF"[i]}</span><span class="t" dir="auto">${o.t}</span></button>`).join("")}</div>
+  <div id="fb"></div></div>
+  <div class="hint">⌨️ Press A–D to answer, Enter for next</div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+
+function pick(i){
+  if(locked||!cur||i<0||i>=cur.opts.length)return;locked=true;
+  const q=bank[cur.qi],right=cur.opts[i].c;
+  if(right)score++;else wrong.push(cur.qi);
+  document.querySelectorAll(".opt").forEach((b,k)=>{
+    b.disabled=true;
+    if(cur.opts[k].c)b.classList.add("ok");
+    else if(k===i)b.classList.add("no");
+  });
+  const last=pos===order.length-1;
+  $("fb").innerHTML=`<div class="exp"><b class="${right?"gd":"bd2"}">${right?pickMsg(OK):pickMsg(BAD)}</b>${q.e?`<div dir="auto">${q.e}</div>`:""}</div>
+  <button class="btn" id="next">${last?"See results 🏁":"Next question →"}</button>`;
+  $("next").onclick=next;$("next").focus({preventScroll:true});
+}
+function next(){pos++;render();window.scrollTo({top:0,behavior:"smooth"})}
+
+document.addEventListener("keydown",e=>{
+  if(/TEXTAREA|INPUT/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;
+  if(pos>=order.length)return;
+  const k=e.key.toLowerCase(),i="abcd".indexOf(k),n=parseInt(k)-1;
+  if(!locked){if(i>=0)pick(i);else if(n>=0&&n<6)pick(n)}
+  else if(e.key==="Enter"&&e.target.id!=="next"){next()}
+});
+
+function load(text){
+  try{bank=parse(text);chs=bank.chs;sel.clear();chips();start(all(),$("sh").checked);return true}
+  catch(e){console.error(e);return false}
+}
+$("restart").onclick=()=>start(all(),$("sh").checked);
+$("welx").onclick=()=>$("wel").remove();
+load(SAMPLE);
+</script>
+</body>
+</html>
